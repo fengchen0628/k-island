@@ -59,7 +59,7 @@ jobs:
         id: binaries
         with:
           api-token: ${{ secrets.SIGNPATH_TEST_API_TOKEN }}
-          organization-id: 2b95553a-8738-4198-a2da-372d5ce11620
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: k-island
           signing-policy-slug: test-signing
           artifact-configuration-slug: github-binaries
@@ -89,7 +89,7 @@ jobs:
         id: installer
         with:
           api-token: ${{ secrets.SIGNPATH_TEST_API_TOKEN }}
-          organization-id: 2b95553a-8738-4198-a2da-372d5ce11620
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: k-island
           signing-policy-slug: test-signing
           artifact-configuration-slug: github-installer
@@ -103,7 +103,7 @@ jobs:
           'Test in a clean VM only: the installer shares the production install location. [Binaries](${{ steps.binaries.outputs.signing-request-web-url }}) · [Installer](${{ steps.installer.outputs.signing-request-web-url }})' >> $env:GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Island-${{ env.VERSION }}-windows-x64-TEST
+          name: k-island-${{ env.VERSION }}-windows-x64-TEST
           path: signed/
           if-no-files-found: error
           retention-days: 7

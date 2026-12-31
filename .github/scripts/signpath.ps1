@@ -6,7 +6,7 @@ Set-StrictMode -Version Latest
 if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:VERSION -notmatch '^\d+\.\d+\.\d+$') {
     throw '仅供 GitHub 托管的 Windows 测试签名任务使用。'
 }
-$stem = "Island-$env:VERSION-windows-x64-TEST"
+$stem = "k-island-$env:VERSION-windows-x64-TEST"
 $zip = "$stem.zip"
 $setup = "$stem-setup.exe"
 $files = if ($Installer) { "signed\$setup" } else {
