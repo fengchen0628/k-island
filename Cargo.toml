@@ -12,9 +12,11 @@ members = [
 ]
 resolver = "3"
 
-# 移植自 xiaotang-daozai 的 quota 模块依赖其定制的 ureq（带 middleware 支持）。
+# 移植自 xiaotang-daozai 的 quota / 邮箱模块依赖其定制的 ureq（带 middleware）、imap 与 imap-proto。
 [patch.crates-io]
 ureq = { path = "vendor/ureq" }
+imap = { path = "vendor/imap" }
+imap-proto = { path = "vendor/imap-proto" }
 
 [workspace.dependencies]
 # 打包检查和商店展示使用相同的图片格式。

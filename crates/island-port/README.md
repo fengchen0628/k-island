@@ -8,7 +8,9 @@
 - 移植文件保留原实现，文件头标注 `Ported from xiaotang-daozai (MIT)`，归属见仓库根 `NOTICE`；
 - 数据目录默认 `%APPDATA%\k-island`，可用 `K_ISLAND_DATA_DIR` 覆盖（测试用）。
 
-## 当前内容（第一批：AI 额度）
+## 当前内容
+
+### 第一批：AI 额度
 
 | 模块 | 说明 |
 |---|---|
@@ -16,13 +18,27 @@
 | `quota::claude` `gemini` `deepseek` `doubao` `grok` `kiro` `workbuddy` `plans` `relay` `api` `antigravity` | 各厂商额度解析与本地登录读取 |
 | `quota::claude::desktop_cache` | Chromium 桌面用量缓存只读解析 |
 | `locale` / `model` | `tr!` 文案宏、`config_dir` 与 `atomic_write` 的 k-island 适配 |
+| `messenger::trust` | Authenticode 签名校验（WinVerifyTrust + 签名者 CN 核对） |
+
+### 第二批：邮箱与验证码
+
+| 模块 | 说明 |
+|---|---|
+| `mail` | 六类邮箱账号模型、IMAP 长连接/轮询收信、正文解析、凭据进 Windows 凭据管理器 |
+| `mail_fetch` | 收信事件与正文拉取 |
+| `mail_format` | 正文轻量排版（标题/段落/列表/引用/分隔线） |
+| `mail_manage` | 已读切换、移动/删除/恢复等写操作 |
+| `mail_privacy` | 验证码遮罩等隐私处理 |
+| `mail_proxy` | 读取 Windows 系统代理配置（WinHTTP） |
+| `otp` | 验证码加权打分提取（宁可漏，不可错） |
+| `meeting_link` | 从邮件正文提取腾讯会议/飞书/钉钉入会链接 |
 
 ## 与上游的差异（已标注 Modified for k-island）
 
 - `doubao_login.rs`：`extern "C"` → `unsafe extern "C"`（edition 2024 要求）；
-- `messenger::trust::lock_signed_executable` 为占位实现，返回 `None`：Antigravity 官方 CLI 检测被安全跳过，待移植 Authenticode 校验后再启用；
+- `mail.rs`：凭据服务名 `Daozai.Mail` → `k-island.Mail`；
 - 环境变量统一改为 `K_ISLAND_*`（`K_ISLAND_DATA_DIR` / `K_ISLAND_TEST_*`）；
-- 依赖的 `ureq` 为上游定制版（带 `middleware`），以 `vendor/ureq` 形式通过 `[patch.crates-io]` 引入。
+- 依赖的 `ureq`（带 `middleware`）、`imap`、`imap-proto` 为上游定制版，以 `vendor/*` 形式通过 `[patch.crates-io]` 引入。
 
 ## 测试
 

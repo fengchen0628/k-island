@@ -8,8 +8,14 @@
 #![allow(dead_code)]
 
 pub mod locale;
+pub mod mail;
+pub mod mail_format;
+pub mod mail_manage;
+pub mod mail_privacy;
+pub mod meeting_link;
 pub mod messenger;
 pub mod model;
+pub mod otp;
 pub mod quota;
 
 #[cfg(test)]
