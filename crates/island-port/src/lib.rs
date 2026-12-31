@@ -7,7 +7,10 @@
 // 移植阶段：部分类型与函数尚未被宿主调用，先允许未使用告警。
 #![allow(dead_code)]
 
+pub mod calendar;
 pub mod locale;
+pub mod local_calendar;
+pub mod lunar_calendar;
 pub mod mail;
 pub mod mail_format;
 pub mod mail_manage;
@@ -17,6 +20,7 @@ pub mod messenger;
 pub mod model;
 pub mod otp;
 pub mod quota;
+pub mod resources;
 
 #[cfg(test)]
 pub mod ui_tests;

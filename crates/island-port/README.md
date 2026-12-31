@@ -33,10 +33,22 @@
 | `otp` | 验证码加权打分提取（宁可漏，不可错） |
 | `meeting_link` | 从邮件正文提取腾讯会议/飞书/钉钉入会链接 |
 
+### 第三批：日历
+
+| 模块 | 说明 |
+|---|---|
+| `calendar` | 飞书 / 钉钉 / iCloud / 自定义 CalDAV 与企业微信 Exchange ActiveSync 只读接入，Digest 认证、日历发现与 VEVENT 解析 |
+| `local_calendar` | 本机日程草稿、读写与提醒时间计算 |
+| `lunar_calendar` | 农历、节气与闰月标签 |
+| `resources` | 仅保留诊断日志 `append_log`，移除 Daozai 的资源监控与 egui 依赖 |
+
 ## 与上游的差异（已标注 Modified for k-island）
 
 - `doubao_login.rs`：`extern "C"` → `unsafe extern "C"`（edition 2024 要求）；
 - `mail.rs`：凭据服务名 `Daozai.Mail` → `k-island.Mail`；
+- `calendar.rs`：凭据服务名 `Daozai.Calendar` / `Daozai.Calendar.Tasks` → `k-island.Calendar` / `k-island.Calendar.Tasks`；
+- `local_calendar.rs`：移除 `calendar_editor::Picker` 字段（UI 在 GPUI 宿主中重写）；
+- `locale.rs`：补全 `Language` 与 `set()`，使农历英文测试可用；
 - 环境变量统一改为 `K_ISLAND_*`（`K_ISLAND_DATA_DIR` / `K_ISLAND_TEST_*`）；
 - 依赖的 `ureq`（带 `middleware`）、`imap`、`imap-proto` 为上游定制版，以 `vendor/*` 形式通过 `[patch.crates-io]` 引入。
 

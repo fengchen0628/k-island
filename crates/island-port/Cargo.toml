@@ -10,6 +10,7 @@ license.workspace = true
 base64 = "0.22"
 chrono = "0.4"
 chrono-tz = { version = "0.10", features = ["serde"] }
+digest_auth = "0.3.1"
 flate2 = "1"
 imap = "2.4"
 imap-proto = "0.10.2"
@@ -19,6 +20,8 @@ native-tls = "0.2"
 regex = "1"
 ring = "0.17"
 rquickjs = "0.8"
+roxmltree = "0.19"
+rrule = "0.14.0"
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = "1"
 ureq = { version = "2.12", default-features = false, features = ["tls", "gzip"] }
