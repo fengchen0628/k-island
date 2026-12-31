@@ -33,29 +33,32 @@ pub mod trust {
         value.encode_wide().chain(Some(0)).collect()
     }
 
+    // Modified for k-island: edition 2024 显式 unsafe 块。
     unsafe fn signer_matches(state: HANDLE, expected: impl FnOnce(&str) -> bool) -> bool {
-        let provider = WTHelperProvDataFromStateData(state);
+        let provider = unsafe { WTHelperProvDataFromStateData(state) };
         if provider.is_null() {
             return false;
         }
-        let signer = WTHelperGetProvSignerFromChain(provider, 0, false, 0);
+        let signer = unsafe { WTHelperGetProvSignerFromChain(provider, 0, false, 0) };
         if signer.is_null() {
             return false;
         }
-        let Some(cert) = WTHelperGetProvCertFromChain(signer, 0).as_ref() else {
+        let Some(cert) = (unsafe { WTHelperGetProvCertFromChain(signer, 0).as_ref() }) else {
             return false;
         };
         if cert.pCert.is_null() {
             return false;
         }
         let mut name = [0u16; 128];
-        let count = CertGetNameStringW(
-            cert.pCert,
-            CERT_NAME_ATTR_TYPE,
-            0,
-            Some(szOID_COMMON_NAME.as_ptr().cast()),
-            Some(&mut name),
-        ) as usize;
+        let count = unsafe {
+            CertGetNameStringW(
+                cert.pCert,
+                CERT_NAME_ATTR_TYPE,
+                0,
+                Some(szOID_COMMON_NAME.as_ptr().cast()),
+                Some(&mut name),
+            )
+        } as usize;
         count > 1
             && count <= name.len()
             && String::from_utf16(&name[..count - 1]).is_ok_and(|name| expected(&name))
@@ -83,18 +86,22 @@ pub mod trust {
         };
         let mut policy = WINTRUST_ACTION_GENERIC_VERIFY_V2;
         let no_window = HWND(INVALID_HANDLE_VALUE.0);
-        let trusted = WinVerifyTrust(
-            no_window,
-            &mut policy,
-            (&mut trust as *mut WINTRUST_DATA).cast(),
-        ) == 0
-            && signer_matches(trust.hWVTStateData, expected);
+        let trusted = unsafe {
+            WinVerifyTrust(
+                no_window,
+                &mut policy,
+                (&mut trust as *mut WINTRUST_DATA).cast(),
+            )
+        } == 0
+            && unsafe { signer_matches(trust.hWVTStateData, expected) };
         trust.dwStateAction = WTD_STATEACTION_CLOSE;
-        let _ = WinVerifyTrust(
-            no_window,
-            &mut policy,
-            (&mut trust as *mut WINTRUST_DATA).cast(),
-        );
+        let _ = unsafe {
+            WinVerifyTrust(
+                no_window,
+                &mut policy,
+                (&mut trust as *mut WINTRUST_DATA).cast(),
+            )
+        };
         trusted
     }
 

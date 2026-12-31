@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# 同一分支重复推送时取消旧构建，避免云端排队与资源浪费。
+concurrency:
+  group: cloud-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: windows-2025
