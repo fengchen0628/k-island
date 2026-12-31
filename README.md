@@ -2,7 +2,7 @@
 
 Windows 桌面灵动岛。骨架、插件运行时与渲染栈继承自 [nodelane-island](https://github.com/Wy2926/nodelane-island)（GPL-3.0-only），数据层与 Win32 采集移植自 [xiaotang-daozai](https://github.com/Renly1994/xiaotang-daozai)（MIT）。
 
-> 当前状态：**P0 地基阶段**。仓库暂时只含许可文件、合并计划与示例插件；宿主源码将在上游镜像导入后落地。
+> 当前状态：**P0 地基阶段**。已导入 nodelane-island 上游基线（完整提交历史，418 commits）与 k-island 脚手架（许可、NOTICE、合并计划、ADR、示例插件）。下一步：改名与品牌替换、CI 校验、`crates/island-port/` 搬运第一批数据层模块。
 
 ## 许可
 
@@ -22,9 +22,17 @@ k-island/
 ├── LICENSE                      GPL-3.0 全文
 ├── NOTICE                       来源与归属
 ├── LICENSES/MIT.txt             移植部分的 MIT 原文
+├── crates/                      宿主源码（继承自 nodelane-island）
+│   ├── island-core              零依赖纯算法核心
+│   ├── island-win               Windows 原生层
+│   ├── island-script            Lua 插件运行时
+│   ├── island-http              HTTP 模块
+│   └── island                   宿主与偏好窗口
+├── sdk/                         Lua 类型声明、原生 ABI 头、HLSL
 ├── docs/
 │   ├── k-island-merge-plan.md   取优合并清单 + 插件接入方案
-│   └── adr/0001-baseline.md     基线选型决策记录
+│   ├── adr/                     架构决策记录（含 k-island 的 0001-baseline）
+│   └── ...                      上游设计文档
 └── plugins/
     └── k.hello/                 最小示例插件（开发用）
 ```
