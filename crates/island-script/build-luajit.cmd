@@ -10,6 +10,8 @@ git archive -o "%OUT_DIR%\luajit.tar" "%ISLAND_LUA_PIN%" .relver dynasm src || e
 cd /d "%OUT_DIR%\luajit" || exit /b 1
 tar -xf ..\luajit.tar || exit /b 1
 
+rem 已手动配置 MSVC 环境（INCLUDE/LIB/PATH）时跳过 vcvars，便于受限环境与预配置 CI。
+if defined INCLUDE goto :have_msvc
 set "vcvars="
 set "vswhere=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 for /f "usebackq delims=" %%V in (`"%vswhere%" -latest -prerelease -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "vcvars=%%V\VC\Auxiliary\Build\vcvars64.bat"
@@ -18,6 +20,7 @@ if not defined vcvars (
     exit /b 1
 )
 call "%vcvars%" || exit /b 1
+:have_msvc
 cd /d "%OUT_DIR%\luajit\src" || exit /b 1
 rem msvcbuild runs its freshly linked minilua and buildvm by name.
 set "PATH=%PATH%;%CD%"
