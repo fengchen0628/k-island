@@ -6,10 +6,15 @@ members = [
     "crates/island-win/preferences",
     "crates/island-script",
     "crates/island",
+    "crates/island-port",
     "crates/island-script/fixtures/native-dep",
     "crates/island-script/fixtures/native-module",
 ]
 resolver = "3"
+
+# 移植自 xiaotang-daozai 的 quota 模块依赖其定制的 ureq（带 middleware 支持）。
+[patch.crates-io]
+ureq = { path = "vendor/ureq" }
 
 [workspace.dependencies]
 # 打包检查和商店展示使用相同的图片格式。
