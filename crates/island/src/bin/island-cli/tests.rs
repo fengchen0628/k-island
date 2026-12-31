@@ -156,7 +156,7 @@ fn screenshot_conflict_skips_upload_and_failure_releases_path() -> Result<()> {
 #[test]
 fn explicit_seed_round_trip_and_readback() -> Result<()> {
     // 只使用隔离目录中的测试种子，不访问用户凭据或外部源。
-    let root = std::env::temp_dir().join(format!("island-cli-test-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("k-island-cli-test-{}", std::process::id()));
     fs::create_dir(&root)?;
     let plugin = root.join("demo");
     fs::create_dir(&plugin)?;

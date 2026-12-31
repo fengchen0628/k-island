@@ -3,10 +3,10 @@ $ErrorActionPreference = 'Stop'
 $id = "IslandSetupTest$([guid]::NewGuid().ToString('N'))"
 $root = Join-Path ([IO.Path]::GetTempPath()) $id
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-$source = [IO.File]::ReadAllText("$PSScriptRoot\island.iss")
+$source = [IO.File]::ReadAllText("$PSScriptRoot\k-island.iss")
 $source = $source.Replace('{userappdata}\Island', '{src}\Roaming').Replace('{localappdata}\Island', '{src}\Local')
 # 初始化阶段还没有选择安装目录；用临时目录检查首次安装和保留数据重装的自启策略。
-$source = $source.Replace('"{app}\island.exe"', '"{src}\island.exe"')
+$source = $source.Replace('"{app}\k-island.exe"', '"{src}\k-island.exe"')
 $source = $source.Replace('{autodesktop}', '{src}')
 $links = 'link', 'Local\packages\link'
 

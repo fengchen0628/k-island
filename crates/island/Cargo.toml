@@ -1,6 +1,6 @@
 [package]
 name = "island"
-default-run = "island"
+default-run = "k-island"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -32,3 +32,16 @@ markdown = "1"
 island-script = { path = "../island-script", features = ["dev-tools"] }
 # 宿主单元测试会借用桌面消息泵，必须能跳过全局快捷键注册。
 island-win = { path = "../island-win", features = ["dev-tools"] }
+
+# 产物名统一使用 k-island 前缀；包名保留 island，避免改动大量 use island_* 引用。
+[[bin]]
+name = "k-island"
+path = "src/main.rs"
+
+[[bin]]
+name = "k-island-cli"
+path = "src/bin/island-cli.rs"
+
+[[bin]]
+name = "k-island-updater"
+path = "src/bin/island-updater.rs"

@@ -11,15 +11,15 @@ use std::{
     path::{Component, Path, PathBuf, Prefix},
 };
 
-pub const UPDATER: &str = "island-updater.exe";
+pub const UPDATER: &str = "k-island-updater.exe";
 pub const PENDING: &str = ".island-update";
 pub const MUTEX: &str = r"Local\Island.ZipUpdate";
 pub const MANIFEST: &str = "manifest.json";
 pub const MAX_MANIFEST: u64 = 256 << 10;
 pub const MAX_FILE: u64 = 128 << 20;
 const REQUIRED: &[&str] = &[
-    "island.exe",
-    "island-preferences.exe",
+    "k-island.exe",
+    "k-island-preferences.exe",
     UPDATER,
     "lua51.dll",
     "vcruntime140.dll",
@@ -107,7 +107,7 @@ fn app_signed_zip_binds_the_version_and_sorted_file_hashes() {
     let key = "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8";
     let mut manifest: Distribution = serde_json::from_value(serde_json::json!({
         "distribution":"zip", "layout":2, "version":"1.2.3", "target":"x86_64-pc-windows-msvc",
-        "signer":"UNSIGNED", "sha256":{"lua51.dll":"B".repeat(64),"island.exe":"A".repeat(64)},
+        "signer":"UNSIGNED", "sha256":{"lua51.dll":"B".repeat(64),"k-island.exe":"A".repeat(64)},
         "app_signature":"05836e95e3212f1a55dc8708f7c926b9ba04ce7df22e2639cae3be67782b3fb7b67494eaed82e5c1781f1d4d700f293dc2f2399b6c2e40b1a05d44fd1ca5e209"
     })).unwrap();
     manifest.verify_signer(key).unwrap();

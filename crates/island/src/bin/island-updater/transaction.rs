@@ -38,7 +38,7 @@ impl Plan {
         let added = new.sha256.keys().filter(|n| !old.sha256.contains_key(*n));
         let mut names: Vec<_> = old.sha256.keys().chain(added).cloned().collect();
         // 先就位新版依赖，再换宿主，最后退役旧文件；中断后宿主仍能加载并请求恢复。
-        names.sort_by_key(|name| (!new.sha256.contains_key(name), name == "island.exe"));
+        names.sort_by_key(|name| (!new.sha256.contains_key(name), name == "k-island.exe"));
         Ok(Self { old, new, names })
     }
 

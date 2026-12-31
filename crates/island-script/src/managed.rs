@@ -17,7 +17,7 @@ use windows::Win32::Storage::FileSystem::FILE_ATTRIBUTE_REPARSE_POINT;
 
 // 单实例内串行发布，读取者只会看到原子替换前或替换后的完整记录。
 static WRITER: Mutex<()> = Mutex::new(());
-pub(crate) const ORIGIN: &str = "Island-key-";
+pub(crate) const ORIGIN: &str = "k-island-key-";
 
 // 唯一安装入口。没有索引即没有安装，不从散落的脚本、版本目录或记录推断身份。
 #[derive(Default, Serialize, Deserialize)]

@@ -14,7 +14,7 @@ fn release_host_rejects_development_commands_even_with_stats() {
         "--hit-test-spike",
         "--demo",
     ] {
-        let result = Command::new(env!("CARGO_BIN_EXE_island"))
+        let result = Command::new(env!("CARGO_BIN_EXE_k-island"))
             .args(["--stats", flag])
             .output()
             .unwrap();
@@ -41,7 +41,7 @@ fn count(line: &str, field: &str) -> u64 {
 #[cfg(any(debug_assertions, feature = "dev-tools"))]
 #[test]
 fn production_stage_draws_demo_views_restores_detached_activity_and_reaches_zero_frames() {
-    let result = Command::new(env!("CARGO_BIN_EXE_island"))
+    let result = Command::new(env!("CARGO_BIN_EXE_k-island"))
         .arg("--self-test")
         .output()
         .expect("launch Island desktop self-test");

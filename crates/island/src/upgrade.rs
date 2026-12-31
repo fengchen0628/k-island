@@ -22,7 +22,7 @@ pub const MAX_INDEX: u64 = 64 << 10;
 pub fn host_dir(exe: &Path) -> Result<&Path> {
     ensure!(
         exe.file_name()
-            .is_some_and(|n| n.eq_ignore_ascii_case("island.exe")),
+            .is_some_and(|n| n.eq_ignore_ascii_case("k-island.exe")),
         "无效的宿主"
     );
     exe.parent().context("找不到程序目录")
@@ -56,7 +56,7 @@ impl Kind {
             Self::Setup => "-setup.exe",
             Self::Zip => ".zip",
         };
-        format!("Island-{version}-windows-x64{suffix}")
+        format!("k-island-{version}-windows-x64{suffix}")
     }
 
     pub fn parse(

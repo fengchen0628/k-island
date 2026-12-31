@@ -10,12 +10,12 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName", "NodeLane"
-            VALUE "FileDescription", "NodeLane Island"
+            VALUE "CompanyName", "k-island"
+            VALUE "FileDescription", "k-island"
             VALUE "FileVersion", "@VERSION@"
             VALUE "InternalName", "@BINARY@"
             VALUE "OriginalFilename", "@BINARY@.exe"
-            VALUE "ProductName", "NodeLane Island"
+            VALUE "ProductName", "k-island"
             VALUE "ProductVersion", "@VERSION@"
         END
     END

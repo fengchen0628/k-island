@@ -39,3 +39,8 @@ gpui = { package = "gpui-pre", version = "=0.3.16", default-features = false, fe
 gpui_windows = { package = "gpui-pre-windows", version = "=0.3.16", default-features = false, features = ["test-support"] }
 island-win = { path = "..", features = ["dev-tools"] }
 windows = { version = "=0.62.2", features = ["Win32_System_StationsAndDesktops"] }
+
+# 产物名为 k-island-preferences.exe；包名保留 island-preferences。
+[[bin]]
+name = "k-island-preferences"
+path = "src/main.rs"

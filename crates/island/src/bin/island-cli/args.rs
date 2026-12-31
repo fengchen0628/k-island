@@ -6,15 +6,15 @@ use std::{ffi::OsString, path::PathBuf};
 pub const HELP: &str = "\
 k-island 插件发布工具
 
-  island-cli login [--portal URL | --source URL]
-  island-cli logout [--portal URL | --source URL]
-  island-cli screenshot PNG 说明 [--output FILE] [--portal URL]
-  island-cli pack [PATH] [--key FILE] [--output FILE]
-  island-cli verify FILE
-  island-cli submit PATH [--source-zip FILE] [--key FILE] [--portal URL]
-  island-cli status [--portal URL]
-  island-cli publish [PATH] --source URL [--key FILE]
-  island-cli unlist ID VERSION --source URL
+  k-island-cli login [--portal URL | --source URL]
+  k-island-cli logout [--portal URL | --source URL]
+  k-island-cli screenshot PNG 说明 [--output FILE] [--portal URL]
+  k-island-cli pack [PATH] [--key FILE] [--output FILE]
+  k-island-cli verify FILE
+  k-island-cli submit PATH [--source-zip FILE] [--key FILE] [--portal URL]
+  k-island-cli status [--portal URL]
+  k-island-cli publish [PATH] --source URL [--key FILE]
+  k-island-cli unlist ID VERSION --source URL
 
 login    无回显输入投稿令牌，按平台保存到 Windows 凭据管理器。指定 --source 时输入源的 API 密钥。
 logout   清除本机对应凭据，保留签名身份。
@@ -91,7 +91,7 @@ pub fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Command> {
         "help" | "-h" | "--help" => return Ok(Command::Help),
         "login" | "logout" | "screenshot" | "submit" | "status" | "pack" | "verify" | "publish"
         | "unlist" => {}
-        _ => bail!("未知命令，请运行 island-cli --help"),
+        _ => bail!("未知命令，请运行 k-island-cli --help"),
     }
     let (mut source, mut portal, mut key, mut output) = (None, None, None, None);
     let mut source_zip = None;
@@ -132,7 +132,7 @@ pub fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Command> {
             }
             // 不回显用户传入的未知选项或其值，避免误把密钥写进日志。
             _ if arg.is_empty() || arg.as_encoded_bytes().starts_with(b"-") => {
-                bail!("选项无效或重复，请运行 island-cli --help")
+                bail!("选项无效或重复，请运行 k-island-cli --help")
             }
             _ => positional.push(arg),
         }
@@ -193,6 +193,6 @@ pub fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Command> {
                 })
             }
         }
-        _ => bail!("参数数量有误，请运行 island-cli --help"),
+        _ => bail!("参数数量有误，请运行 k-island-cli --help"),
     }
 }

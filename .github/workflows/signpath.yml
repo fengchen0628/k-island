@@ -60,7 +60,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_TEST_API_TOKEN }}
           organization-id: 2b95553a-8738-4198-a2da-372d5ce11620
-          project-slug: nodelane-island
+          project-slug: k-island
           signing-policy-slug: test-signing
           artifact-configuration-slug: github-binaries
           github-artifact-id: ${{ needs.build.outputs.artifact }}
@@ -90,7 +90,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_TEST_API_TOKEN }}
           organization-id: 2b95553a-8738-4198-a2da-372d5ce11620
-          project-slug: nodelane-island
+          project-slug: k-island
           signing-policy-slug: test-signing
           artifact-configuration-slug: github-installer
           github-artifact-id: ${{ steps.setup.outputs.artifact-id }}

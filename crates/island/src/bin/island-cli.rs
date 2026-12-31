@@ -194,7 +194,7 @@ fn status(portal: &Portal) -> Result<()> {
 }
 
 fn credentials() -> Result<Credentials> {
-    Ok(Credentials::with_prefix("Island-publisher", "cli")?)
+    Ok(Credentials::with_prefix("k-island-publisher", "cli")?)
 }
 
 fn api_slot(source: &str) -> String {
@@ -206,7 +206,7 @@ fn api_key(source: &str) -> Result<String> {
     let bytes = credentials()?
         .get(&api_slot(source))
         .context("无法读取登录凭据")?
-        .with_context(|| format!("尚未登录 {source}，请先运行 island-cli login（自建平台用 --portal，插件源用 --source）"))?;
+        .with_context(|| format!("尚未登录 {source}，请先运行 k-island-cli login（自建平台用 --portal，插件源用 --source）"))?;
     String::from_utf8(bytes).map_err(|_| anyhow!("凭据无效，请重新登录"))
 }
 

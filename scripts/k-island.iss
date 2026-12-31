@@ -1,10 +1,10 @@
 ﻿[Setup]
-AppId=NodeLane.Island
-AppName=NodeLane Island
+AppId=k-island
+AppName=k-island
 AppVersion={#Version}
-AppPublisher=NodeLane
-AppPublisherURL=https://island.nodelane.net/
-AppUpdatesURL=https://island.nodelane.net/
+AppPublisher=k-island
+AppPublisherURL=https://github.com/fengchen0628/k-island
+AppUpdatesURL=https://github.com/fengchen0628/k-island
 VersionInfoVersion={#Version}
 VersionInfoProductVersion={#Version}
 VersionInfoTextVersion={#Version}
@@ -14,14 +14,14 @@ MinVersion=10.0.19045
 ArchitecturesAllowed=x64os and not arm64
 ArchitecturesInstallIn64BitMode=x64os
 PrivilegesRequired=lowest
-DefaultDirName={localappdata}\Programs\NodeLane Island
+DefaultDirName={localappdata}\Programs\k-island
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 DirExistsWarning=no
 AllowUNCPath=no
 AllowNetworkDrive=no
 SetupIconFile=..\crates\island\island.ico
-UninstallDisplayIcon={app}\island.exe
+UninstallDisplayIcon={app}\k-island.exe
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
@@ -75,22 +75,22 @@ Source: "{#Payload}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checkedonce; Check: OfferDesktopIcon
 
 [Icons]
-Name: "{autoprograms}\{#Product}"; Filename: "{app}\island.exe"
-Name: "{autodesktop}\{#Product}"; Filename: "{app}\island.exe"; Tasks: desktopicon
+Name: "{autoprograms}\{#Product}"; Filename: "{app}\k-island.exe"
+Name: "{autodesktop}\{#Product}"; Filename: "{app}\k-island.exe"; Tasks: desktopicon
 
 [Registry]
 ; 只在全新安装时补空缺的自启项。卸载时仍按完整命令核对归属。
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "{#Product}"; ValueData: """{app}\island.exe"""; Flags: createvalueifdoesntexist; Check: DefaultAutostart
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "{#Product}"; ValueData: """{app}\k-island.exe"""; Flags: createvalueifdoesntexist; Check: DefaultAutostart
 ; 仅补空缺的默认关联；Windows 中已选定的打开方式优先。
-Root: HKCU; Subkey: "Software\Classes\.island"; ValueType: string; ValueData: "NodeLane.Island.Plugin"; Flags: createvalueifdoesntexist uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\.island\OpenWithProgids"; ValueType: string; ValueName: "NodeLane.Island.Plugin"; Flags: uninsdeletevalue uninsdeletekeyifempty
-Root: HKCU; Subkey: "Software\Classes\NodeLane.Island.Plugin"; ValueType: string; ValueData: "{cm:PluginType}"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\NodeLane.Island.Plugin\DefaultIcon"; ValueType: string; ValueData: """{app}\island.exe"",0"
-Root: HKCU; Subkey: "Software\Classes\NodeLane.Island.Plugin\shell\open\command"; ValueType: string; ValueData: """{app}\island.exe"" ""%1"""
+Root: HKCU; Subkey: "Software\Classes\.island"; ValueType: string; ValueData: "k-island.Plugin"; Flags: createvalueifdoesntexist uninsdeletekeyifempty
+Root: HKCU; Subkey: "Software\Classes\.island\OpenWithProgids"; ValueType: string; ValueName: "k-island.Plugin"; Flags: uninsdeletevalue uninsdeletekeyifempty
+Root: HKCU; Subkey: "Software\Classes\k-island.Plugin"; ValueType: string; ValueData: "{cm:PluginType}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\k-island.Plugin\DefaultIcon"; ValueType: string; ValueData: """{app}\k-island.exe"",0"
+Root: HKCU; Subkey: "Software\Classes\k-island.Plugin\shell\open\command"; ValueType: string; ValueData: """{app}\k-island.exe"" ""%1"""
 
 [Run]
-Filename: "{app}\island.exe"; Description: "{cm:LaunchProgram,{#Product}}"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\island.exe"; Flags: nowait; Check: RestartAfterUpdate
+Filename: "{app}\k-island.exe"; Description: "{cm:LaunchProgram,{#Product}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\k-island.exe"; Flags: nowait; Check: RestartAfterUpdate
 
 [Code]
 const
@@ -186,7 +186,7 @@ end;
 function DefaultAutostart: Boolean;
 begin
   { 与宿主开关一致，Run 的 260 个字符包括命令两端的引号。 }
-  Result := FirstInstall and (Length(ExpandConstant('"{app}\island.exe"')) <= 260);
+  Result := FirstInstall and (Length(ExpandConstant('"{app}\k-island.exe"')) <= 260);
 end;
 
 function OfferDesktopIcon: Boolean;
@@ -208,7 +208,7 @@ begin
   if InAppUpdate or RegKeyExists(HKCU, AppKey) then begin
     { 上次路径可能已被其他程序复用，不能只凭注册表放行覆盖。 }
     if not RegQueryStringValue(HKCU, AppKey, 'Inno Setup: App Path', Previous)
-      or (Previous <> Dir) or not FileExists(Dir + '\island.exe')
+      or (Previous <> Dir) or not FileExists(Dir + '\k-island.exe')
       or not FileExists(Dir + '\lua51.dll') or not FileExists(Dir + '\manifest.json') then Exit;
   end else if DirExists(Dir) and (IsEmptyDirectory(Dir) = 0) then Exit;
   Result := True;
@@ -419,22 +419,22 @@ begin
     end;
     { 不删除安装后用户改选的其他打开方式。 }
     if RegQueryStringValue(HKCU, 'Software\Classes\.island', '', Command)
-      and (Command = 'NodeLane.Island.Plugin') then
+      and (Command = 'k-island.Plugin') then
       RegDeleteValue(HKCU, 'Software\Classes\.island', '');
   end;
   if Step <> usPostUninstall then Exit;
   if RegQueryStringValue(HKCU, RunKey, RunValue, Command)
-    and SameText(Command, ExpandConstant('"{app}\island.exe"')) and not RegDeleteValue(HKCU, RunKey, RunValue) then
+    and SameText(Command, ExpandConstant('"{app}\k-island.exe"')) and not RegDeleteValue(HKCU, RunKey, RunValue) then
     Warn('RunFailed', UninstallSilent);
   if not ClearData then Exit;
-  if FileExists(ExpandConstant('{app}\island.exe')) or CheckForMutexes('{#SetupSetting("AppMutex")}') then begin
+  if FileExists(ExpandConstant('{app}\k-island.exe')) or CheckForMutexes('{#SetupSetting("AppMutex")}') then begin
     Warn('DataFailed', False);
     Exit;
   end;
   { 确认和运行检查均可取消。卸载结束后才清理，一项失败不跳过其余项。 }
   Ok := ClearFolder(Roaming, False);
   if not ClearFolder(LocalData, True) then Ok := False;
-  if not ClearCredentials('Island-key-') then Ok := False;
-  if not ClearCredentials('Island-file-') then Ok := False;
+  if not ClearCredentials('k-island-key-') then Ok := False;
+  if not ClearCredentials('k-island-file-') then Ok := False;
   if not Ok then Warn('DataFailed', False);
 end;

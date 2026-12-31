@@ -192,7 +192,7 @@ fn hot_reload_uses_the_installed_version_and_credentials_follow_the_key_across_s
             .plugin_spec("demo")
             .unwrap()
             .origin
-            .starts_with("Island-file-")
+            .starts_with("k-island-file-")
     );
     drop(rt);
     let removed = record(&root);

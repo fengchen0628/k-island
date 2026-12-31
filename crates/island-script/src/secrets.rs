@@ -72,7 +72,7 @@ impl Credentials {
             .encode_wide()
             .flat_map(u16::to_le_bytes)
             .collect();
-        Self::origin("Island-file-", &path)
+        Self::origin("k-island-file-", &path)
     }
 
     pub(crate) fn managed_origin(key: &str) -> io::Result<Arc<str>> {

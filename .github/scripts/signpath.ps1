@@ -10,7 +10,7 @@ $stem = "Island-$env:VERSION-windows-x64-TEST"
 $zip = "$stem.zip"
 $setup = "$stem-setup.exe"
 $files = if ($Installer) { "signed\$setup" } else {
-    'payload\island.exe', 'payload\island-preferences.exe', 'payload\island-updater.exe'
+    'payload\k-island.exe', 'payload\k-island-preferences.exe', 'payload\k-island-updater.exe'
 }
 
 # 自签证书没有公共信任链。先固定证书原文，再仅在临时 runner 验签期间信任它。
@@ -28,7 +28,7 @@ try {
         & $tool.FullName verify /pa /tw /sha1 $cert.Thumbprint $file
         if ($LASTEXITCODE) { throw "签名或时间戳无效：$file" }
         $info = (Get-Item -LiteralPath $file).VersionInfo
-        if ($info.ProductName.Trim() -cne 'NodeLane Island' -or $info.ProductVersion.Trim() -cne $env:VERSION) {
+        if ($info.ProductName.Trim() -cne 'k-island' -or $info.ProductVersion.Trim() -cne $env:VERSION) {
             throw "产品名或版本不符：$file"
         }
     }
@@ -78,9 +78,9 @@ Compress-Archive payload\* "staging\$zip"
 # 复用切换脚本回读 ZIP，检查文件集合、版本及所有摘要，再从验过的副本制作安装包。
 $hash = (Get-FileHash "staging\$zip").Hash
 & .\scripts\switch-package.ps1 -Archive "staging\$zip" -Sha256 $hash -Unsigned -Destination "$PWD\checked"
-Remove-Item checked\island-updater.exe
-$manifest.sha256.PSObject.Properties.Remove('island-updater.exe')
+Remove-Item checked\k-island-updater.exe
+$manifest.sha256.PSObject.Properties.Remove('k-island-updater.exe')
 $manifest.distribution = 'setup'
 $manifest | ConvertTo-Json | Set-Content checked\manifest.json -Encoding utf8NoBOM
-& .\inno\ISCC.exe /Q "/O$PWD\staging" "/F$stem-setup" "/DVersion=$env:VERSION" "/DPayload=$PWD\checked" "/DChinese=$PWD\ChineseSimplified.isl" scripts\island.iss
+& .\inno\ISCC.exe /Q "/O$PWD\staging" "/F$stem-setup" "/DVersion=$env:VERSION" "/DPayload=$PWD\checked" "/DChinese=$PWD\ChineseSimplified.isl" scripts\k-island.iss
 if ($LASTEXITCODE) { throw '生成安装程序失败。' }

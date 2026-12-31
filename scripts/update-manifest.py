@@ -99,7 +99,7 @@ def main():
     originals = {}
     for path, suffix, _ in packages.values():
         originals[path] = path.stat()
-        if path.name != f"Island-{version}-windows-x64{suffix}" or not 0 < originals[path].st_size <= 128 << 20:
+        if path.name != f"k-island-{version}-windows-x64{suffix}" or not 0 < originals[path].st_size <= 128 << 20:
             parser.error("更新包名称、版本或大小不符")
     # 只读取 PE 资源；通过环境变量传递路径，不执行安装包或把路径拼入命令。
     versions = subprocess.check_output([
@@ -125,7 +125,7 @@ def main():
         current = path.stat()
         if (size, original.st_mtime_ns) != (current.st_size, current.st_mtime_ns):
             parser.error("检查期间更新包已变化")
-        url = link or f"https://island.nodelane.net/releases/{version}/{path.name}"
+        url = link or f"https://github.com/fengchen0628/k-island/releases/download/v{version}/{path.name}"
         # 两个目标分别签名，安装版的签名原文与旧客户端保持一致。
         payload = ["app", 1, "stable", version, timestamp, args.notes, target, url, size, digest]
         message = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()

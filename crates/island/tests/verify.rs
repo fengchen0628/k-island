@@ -9,7 +9,7 @@ fn verify_outputs_only_the_signed_filename_for_compatible_packages() {
     let file = dir.join("任意文件名.ISLAND");
     let verify = |bytes: &[u8], success| {
         fs::write(&file, bytes).unwrap();
-        let out = Command::new(env!("CARGO_BIN_EXE_island-cli"))
+        let out = Command::new(env!("CARGO_BIN_EXE_k-island-cli"))
             .arg("verify")
             .arg(&file)
             .output()

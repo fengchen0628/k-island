@@ -140,7 +140,7 @@ fn notification_grants_are_origin_bound_and_callback_failures_are_private() {
     );
     fs::write(
         f.dir.join("config.toml"),
-        "[notification_sources]\n\"test@Island-file-other\"=['App']\nwrong='App'\nother=[1,'*','OK']",
+        "[notification_sources]\n\"test@k-island-file-other\"=['App']\nwrong='App'\nother=[1,'*','OK']",
     )
     .unwrap();
     let host = f.start();

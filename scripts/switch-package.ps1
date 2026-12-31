@@ -54,16 +54,16 @@ foreach ($base in @($env:APPDATA, $env:LOCALAPPDATA)) {
 $replace = Test-Path -LiteralPath $target
 if ($replace) {
     $old = Get-Item -LiteralPath $target -Force
-    if (!$old.PSIsContainer -or ![IO.File]::Exists("$target\island.exe") -or ![IO.File]::Exists("$target\lua51.dll") -or
-        ![IO.File]::Exists("$target\manifest.json")) { throw 'Destination is not a dedicated NodeLane Island installation.' }
+    if (!$old.PSIsContainer -or ![IO.File]::Exists("$target\k-island.exe") -or ![IO.File]::Exists("$target\lua51.dll") -or
+        ![IO.File]::Exists("$target\manifest.json")) { throw 'Destination is not a dedicated k-island installation.' }
     foreach ($name in 'config.toml', 'state', 'logs', 'shadow', 'packages', 'storage', 'store-cache') {
-        if (Test-Path -LiteralPath "$target\$name") { throw 'Destination contains NodeLane Island user data.' }
+        if (Test-Path -LiteralPath "$target\$name") { throw 'Destination contains k-island user data.' }
     }
     if ($Unsigned) {
         # 无 Windows 代码签名时不得覆盖已签宿主，即便旧清单被改成 UNSIGNED。
         $installed = [IO.File]::ReadAllText("$target\manifest.json") | ConvertFrom-Json
         if ($installed.signer -isnot [string] -or $installed.signer -cne 'UNSIGNED' -or
-            (Get-AuthenticodeSignature -LiteralPath "$target\island.exe").Status -ne 'NotSigned') {
+            (Get-AuthenticodeSignature -LiteralPath "$target\k-island.exe").Status -ne 'NotSigned') {
             throw 'Unsigned packages cannot replace a signed installation.'
         }
     }
@@ -104,15 +104,15 @@ try {
     }
     $manifest = [IO.File]::ReadAllText("$stage\manifest.json") | ConvertFrom-Json
     # 拆分前的签名清单没有 layout，允许按原布局回退。新布局必须成对安装两个同版 EXE。
-    $required = @('island.exe', 'lua51.dll', 'vcruntime140.dll', 'THIRD-PARTY-NOTICES.txt')
+    $required = @('k-island.exe', 'lua51.dll', 'vcruntime140.dll', 'THIRD-PARTY-NOTICES.txt')
     if ($manifest.PSObject.Properties['layout']) {
         if ($manifest.layout -ne 2) { throw 'Unsupported package layout.' }
-        $required += 'island-preferences.exe'
+        $required += 'k-island-preferences.exe'
     }
     # 无发行类型的旧包仍可用于手动回退；新版必须是完整的 ZIP 发行包。
     if ($manifest.PSObject.Properties['distribution']) {
         if ($manifest.distribution -cne 'zip' -or $manifest.layout -ne 2) { throw 'Unsupported package layout.' }
-        $required += 'island-updater.exe'
+        $required += 'k-island-updater.exe'
     }
     if ($manifest.target -ne 'x86_64-pc-windows-msvc' -or $manifest.signer -ne $signer -or !$manifest.version) {
         throw 'Package version, architecture or publisher mismatch.'
@@ -168,8 +168,8 @@ try {
     }
     if ($replace) {
         # 已运行的映像不允许独占打开；绝不替用户结束进程或混合两版 DLL。
-        foreach ($exe in 'island.exe', 'island-preferences.exe', 'island-updater.exe') {
-            if ($exe -eq 'island.exe' -or [IO.File]::Exists("$target\$exe")) {
+        foreach ($exe in 'k-island.exe', 'k-island-preferences.exe', 'k-island-updater.exe') {
+            if ($exe -eq 'k-island.exe' -or [IO.File]::Exists("$target\$exe")) {
                 [IO.File]::Open("$target\$exe", 'Open', 'ReadWrite', 'None').Dispose()
             }
         }

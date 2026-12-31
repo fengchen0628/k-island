@@ -317,12 +317,12 @@ if ($digest -ne '7D09F44EE27FBE2DB67CC039EC87EFAF38713AC0CBB676E13AAA4A0E3D29653
 
 # ZIP 更新只接受约定的文件名，项目许可与第三方声明共用随包文件。
 $header = @"
-NodeLane Island is licensed under the GNU General Public License version 3 only (GPL-3.0-only).
-Source code: https://github.com/Wy2926/nodelane-island/tree/$(Read-Tool git 'rev-parse HEAD')
+k-island is licensed under the GNU General Public License version 3 only (GPL-3.0-only).
+Source code: https://github.com/fengchen0628/k-island/tree/$(Read-Tool git 'rev-parse HEAD')
 
 $(Read-Text "$root\LICENSE")
 
-NodeLane Island - Third-party notices
+k-island - Third-party notices
 
 $target | island
 $($packages.Count) third-party Cargo packages (normal dependencies, including proc macros).

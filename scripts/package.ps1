@@ -162,8 +162,8 @@ try {
     $env:_LINK_ = "$linkFlags /PDBALTPATH:%_PDB%"
     # 选了随包插件才构建校验工具，与宿主共用本次构建的版本和编译参数。
     $extraTargets = @()
-    if ($pluginPaths.Count) { $extraTargets = '--bin', 'island-cli' }
-    $messages = cargo build --release --locked --message-format=json-render-diagnostics -p island -p island-preferences --bin island --bin island-preferences --bin island-updater @extraTargets
+    if ($pluginPaths.Count) { $extraTargets = '--bin', 'k-island-cli' }
+    $messages = cargo build --release --locked --message-format=json-render-diagnostics -p island -p island-preferences --bin k-island --bin k-island-preferences --bin k-island-updater @extraTargets
     if ($LASTEXITCODE) { throw '生产构建失败。' }
 
     # 只认本次构建报告（包括 Cargo 判定可复用的产物），不扫描输出目录或 PATH。
@@ -171,7 +171,7 @@ try {
     foreach ($message in ($messages | ConvertFrom-Json)) {
         if ($message.reason -eq 'compiler-artifact') {
             if ($message.features -contains 'dev-tools') { throw "生产构建启用了 dev-tools：$($message.package_id)" }
-            if ($message.target.name -in 'island', 'island-preferences', 'island-updater', 'island-cli', 'island_script', 'island_win' -and $message.profile.debug_assertions) {
+            if ($message.target.name -in 'k-island', 'k-island-preferences', 'k-island-updater', 'k-island-cli', 'island_script', 'island_win' -and $message.profile.debug_assertions) {
                 throw "生产构建启用了调试断言及开发入口：$($message.package_id)"
             }
             if ($message.package_id -cin @($product.id, $preferences.id) -and $message.target.kind -contains 'bin') {
@@ -187,8 +187,8 @@ try {
     $files = [Collections.Generic.List[string]]::new()
     $verified = @{}
     if ($pluginPaths.Count) {
-        $cli = $binaries['island-cli.exe']
-        if (!$cli) { throw 'Cargo 未报告产物：island-cli.exe' }
+        $cli = $binaries['k-island-cli.exe']
+        if (!$cli) { throw 'Cargo 未报告产物：k-island-cli.exe' }
         [void][IO.Directory]::CreateDirectory("$stage\plugins")
         $ids = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
         # 验签和兼容性由 CLI 负责；其标准输出只能是一个可直接作路径末段的规范文件名。
@@ -217,7 +217,7 @@ try {
     if (!$? -or !(Get-Item -LiteralPath "$stage\THIRD-PARTY-NOTICES.txt").Length) { throw '第三方许可生成失败或为空。' }
     $files.Add('THIRD-PARTY-NOTICES.txt')
 
-    foreach ($name in 'island.exe', 'island-preferences.exe', 'island-updater.exe', 'lua51.dll') {
+    foreach ($name in 'k-island.exe', 'k-island-preferences.exe', 'k-island-updater.exe', 'lua51.dll') {
         $dest = Join-Path $stage $name
         if (!$binaries[$name]) { throw "Cargo 未报告产物：$name" }
         [IO.File]::Copy($binaries[$name], $dest)
@@ -253,7 +253,7 @@ try {
     $manifestHash = (Get-FileHash -LiteralPath "$stage\manifest.json" -Algorithm SHA256).Hash
     $files.Add('manifest.json')
     $files.Sort([StringComparer]::Ordinal)
-    $stem = "Island-$version-windows-x64"
+    $stem = "k-island-$version-windows-x64"
     if ($Unsigned -and !$UpdateKey) { $stem += '-UNSIGNED' }
     $zip = Join-Path $work "$stem.zip"
     Write-BundleZip $zip ($hashes + @{'manifest.json' = $manifestHash})
@@ -266,12 +266,12 @@ try {
     [IO.File]::WriteAllText("$zip.sha256", "$digest  $stem.zip`n")
     if ($Installer) {
         # 安装版交给 Inno，不能把 ZIP 更新程序或 ZIP 标识放进安装载荷。
-        [IO.File]::Delete("$stage\island-updater.exe")
+        [IO.File]::Delete("$stage\k-island-updater.exe")
         $manifest.distribution = 'setup'
-        $hashes.Remove('island-updater.exe')
+        $hashes.Remove('k-island-updater.exe')
         [IO.File]::WriteAllText("$stage\manifest.json", ($manifest | ConvertTo-Json -Depth 3) + "`n")
-        $setup = "Island-$version-windows-x64-setup"
-        & $iscc /Q "/O$work" "/F$setup" "/DVersion=$version" "/DPayload=$stage" "/DChinese=$language" "$PSScriptRoot\island.iss"
+        $setup = "k-island-$version-windows-x64-setup"
+        & $iscc /Q "/O$work" "/F$setup" "/DVersion=$version" "/DPayload=$stage" "/DChinese=$language" "$PSScriptRoot\k-island.iss"
         if ($LASTEXITCODE) { throw '生成安装程序失败。' }
         $exe = "$work\$setup.exe"
         if (!$Unsigned) { Sign-ReleaseFile $exe }

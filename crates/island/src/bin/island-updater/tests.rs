@@ -8,9 +8,9 @@ const OLD_FILE: &str = "plugins/old-1.0.0.island";
 fn release(version: &str, plugin: &str) -> Files {
     let mut files = Files::new();
     for name in [
-        "island.exe",
+        "k-island.exe",
         UPDATER,
-        "island-preferences.exe",
+        "k-island-preferences.exe",
         "lua51.dll",
         "vcruntime140.dll",
         "THIRD-PARTY-NOTICES.txt",
@@ -100,10 +100,10 @@ fn tampering_conflicts_and_failed_handoff_do_not_change_the_live_version() -> Re
 #[test]
 fn sharing_violation_after_several_replacements_restores_the_whole_release() -> Result<()> {
     fixture(|app, old, new| {
-        let lock = package::lock_file(&app.join("island.exe"))?.unwrap();
+        let lock = package::lock_file(&app.join("k-island.exe"))?.unwrap();
         let error = install(app, "1", NEXT, new, || Ok(())).unwrap_err();
         assert!(
-            error.to_string().contains("无法替换 island.exe"),
+            error.to_string().contains("无法替换 k-island.exe"),
             "{error:#}"
         );
         drop(lock);
@@ -158,10 +158,10 @@ fn interrupted_update_recovers_on_either_side_of_manifest_commit() -> Result<()>
             let (journal, plan) = prepared(app, old, &new)?;
             plan.replace(app, &journal, &old[MANIFEST], &new[MANIFEST])?;
             if committed {
-                let missing = "island-preferences.exe";
+                let missing = "k-island-preferences.exe";
                 fs::remove_file(app.join(missing))?;
                 assert!(recover(app, "1").is_err());
-                assert!(slot(&journal, "old", "island.exe").is_file());
+                assert!(slot(&journal, "old", "k-island.exe").is_file());
                 fs::write(app.join(missing), &new[missing])?;
             } else {
                 // 模拟清单尚未生效，回退更新程序后再次中断。

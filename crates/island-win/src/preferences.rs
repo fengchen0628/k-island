@@ -206,7 +206,7 @@ fn serve(
     let _apartment = Apartment::init()?;
     let mut backend = factory();
     let input = backend.ui().map_or(0, |ui| ui.hotkey_input);
-    let path = std::env::current_exe()?.with_file_name("island-preferences.exe");
+    let path = std::env::current_exe()?.with_file_name("k-island-preferences.exe");
     let mut child = std::process::Command::new(path)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())

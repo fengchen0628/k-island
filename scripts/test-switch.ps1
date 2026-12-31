@@ -59,8 +59,8 @@ function Test-Layout([string[]]$Names = @(), [string]$Reject, [string]$Missing) 
     try {
         $reader = [IO.StreamReader]::new($zip.GetEntry('manifest.json').Open())
         try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
-        if ($Missing -eq 'island-updater.exe' -and !$manifest.PSObject.Properties['distribution']) { return }
-        if ($Missing -eq 'island-preferences.exe' -and !$manifest.PSObject.Properties['layout']) { return }
+        if ($Missing -eq 'k-island-updater.exe' -and !$manifest.PSObject.Properties['distribution']) { return }
+        if ($Missing -eq 'k-island-preferences.exe' -and !$manifest.PSObject.Properties['layout']) { return }
         $remove = if ($Missing) { $Missing } else { $manifest.sha256.PSObject.Properties.Name -clike 'plugins/*' }
         foreach ($name in $remove) {
             $zip.GetEntry($name).Delete()
@@ -137,19 +137,19 @@ try {
 
     & $switch @trust -Destination $target -Archive $Previous -Sha256 $old
     Assert-Active $Previous
-    $before = (Get-FileHash -LiteralPath "$target\island.exe").Hash
+    $before = (Get-FileHash -LiteralPath "$target\k-island.exe").Hash
     [IO.File]::WriteAllText("$target\old-only.txt", 'preserve')
     [IO.File]::WriteAllText("$target\config.toml", 'preserve')
-    Assert-Rejected 'Destination contains NodeLane Island user data.'
+    Assert-Rejected 'Destination contains k-island user data.'
     [IO.File]::Delete("$target\config.toml")
     foreach ($name in 'state', 'packages', 'storage', 'store-cache') {
         $null = [IO.Directory]::CreateDirectory("$target\$name")
-        Assert-Rejected 'Destination contains NodeLane Island user data.'
+        Assert-Rejected 'Destination contains k-island user data.'
         [IO.Directory]::Delete("$target\$name")
     }
     Assert-Rejected 'ZIP SHA-256 mismatch.' -Sha256 ('0' * 64)
     # 独占失败必须在移动旧目录之前返回，不能把仍在使用的程序移到备份位置。
-    foreach ($exe in 'island.exe', 'island-preferences.exe', 'island-updater.exe') {
+    foreach ($exe in 'k-island.exe', 'k-island-preferences.exe', 'k-island-updater.exe') {
         if (![IO.File]::Exists("$target\$exe")) { continue }
         $busy = [IO.File]::OpenRead("$target\$exe")
         try {
@@ -165,11 +165,11 @@ try {
         [IO.File]::WriteAllText("$target\manifest.json", $manifest.Replace('UNSIGNED', ('A' * 40)))
         Assert-Rejected 'Unsigned packages cannot replace a signed installation.'
         [IO.File]::WriteAllText("$target\manifest.json", $manifest)
-        [IO.File]::Move("$target\island.exe", "$root\original.exe")
-        [IO.File]::Copy("$target\vcruntime140.dll", "$target\island.exe")
+        [IO.File]::Move("$target\k-island.exe", "$root\original.exe")
+        [IO.File]::Copy("$target\vcruntime140.dll", "$target\k-island.exe")
         Assert-Rejected 'Unsigned packages cannot replace a signed installation.'
-        [IO.File]::Delete("$target\island.exe")
-        [IO.File]::Move("$root\original.exe", "$target\island.exe")
+        [IO.File]::Delete("$target\k-island.exe")
+        [IO.File]::Move("$root\original.exe", "$target\k-island.exe")
 
         Test-Layout -Names 'plugins/probe-a-1.0.0.island', 'plugins/probe-b-0.2.3.island'
         Test-Layout
@@ -177,10 +177,10 @@ try {
         foreach ($name in 'plugins/con-1.0.0.island', 'plugins/probe-4294967296.0.0.island') {
             Test-Layout -Names $name -Reject "Invalid bundled plugin name: $name"
         }
-        foreach ($name in 'plugins/probe.lua', 'plugins/nested/probe-1.0.0.island', 'plugins/probe-01.0.0.island', 'island-cli.exe', 'extra.dll') {
+        foreach ($name in 'plugins/probe.lua', 'plugins/nested/probe-1.0.0.island', 'plugins/probe-01.0.0.island', 'k-island-cli.exe', 'extra.dll') {
             Test-Layout -Names $name -Reject "Unexpected package file: $name"
         }
-        foreach ($exe in 'island-preferences.exe', 'island-updater.exe') {
+        foreach ($exe in 'k-island-preferences.exe', 'k-island-updater.exe') {
             Test-Layout -Missing $exe -Reject "Missing package file: $exe"
         }
 
@@ -224,7 +224,7 @@ try {
         [IO.File]::Exists("$target\old-only.txt")) { throw 'Upgrade mixed two installations.' }
     & $switch @trust -Destination $target -Archive $Previous -Sha256 $old
     Assert-Active $Previous
-    if ((Get-FileHash -LiteralPath "$target\island.exe").Hash -ne $before) { throw 'Rollback mismatch.' }
+    if ((Get-FileHash -LiteralPath "$target\k-island.exe").Hash -ne $before) { throw 'Rollback mismatch.' }
     foreach ($file in $dataFiles) {
         if ([IO.File]::ReadAllText($file) -cne 'preserve') { throw "Changed user data: $file" }
     }

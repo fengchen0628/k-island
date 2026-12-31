@@ -22,10 +22,10 @@ fn default_host_delivers_presentations_and_closes_the_plugin_on_its_thread() -> 
         "fullscreen_hide = false",
     )?;
     // 隔离可执行文件，避免开发机已有发行清单参与初装。
-    let exe = Path::new(env!("CARGO_BIN_EXE_island"));
+    let exe = Path::new(env!("CARGO_BIN_EXE_k-island"));
     let profile = root.join(exe.parent().unwrap().file_name().unwrap());
     fs::create_dir_all(&profile)?;
-    fs::copy(exe, profile.join("island.exe"))?;
+    fs::copy(exe, profile.join("k-island.exe"))?;
     fs::copy(exe.with_file_name("lua51.dll"), profile.join("lua51.dll"))?;
     let source = plugins.join("desktop.lua");
     let script = r#"--[[
@@ -68,7 +68,7 @@ end)
 island.activity {view=function() return {compact={leading=island.ui.text("Island")}} end}
 "#;
     fs::write(&source, script)?;
-    let mut child = Command::new(profile.join("island.exe"))
+    let mut child = Command::new(profile.join("k-island.exe"))
         .arg("--self-test-plugins")
         .arg(&root)
         .env("APPDATA", root.join("roaming"))
