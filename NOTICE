@@ -1,0 +1,39 @@
+k-island
+Copyright (C) 2026 fengchen0628 and k-island contributors
+
+k-island 是一个 Windows 桌面灵动岛项目，由以下两个开源项目合并、移植与借鉴而来。
+本文件按 GPL-3.0 的要求列出来源与归属。
+
+------------------------------------------------------------------------
+1. nodelane-island（骨架与插件平台）
+   https://github.com/Wy2926/nodelane-island
+   Copyright (C) Wy2926 及贡献者
+   License: GPL-3.0-only
+
+   说明：k-island 的宿主骨架、workspace 分层、插件运行时（LuaJIT）、
+   渲染栈与发布/验签链路源自该项目。k-island 作为其衍生作品，
+   整体按 GPL-3.0-only 分发。原项目的版权声明与许可文本予以保留。
+   对被修改的文件，k-island 在文件头部标注 "Modified for k-island"。
+
+------------------------------------------------------------------------
+2. xiaotang-daozai（岛仔 Daozai，数据层与 Win32 采集）
+   https://github.com/Renly1994/xiaotang-daozai
+   Copyright (c) 2026 小唐的Token and Daozai contributors
+   License: MIT（原文见 LICENSES/MIT.txt）
+
+   说明：k-island 的数据层（AI 额度、邮箱与验证码、日历、歌词解析、
+   天气等）与部分 Win32 采集模块移植自该项目。移植文件头部标注
+   "Ported from xiaotang-daozai (MIT)"，并保留 MIT 版权与许可声明。
+
+------------------------------------------------------------------------
+3. 第三方依赖
+   各 Rust crate 与系统库的许可声明见其上游仓库与 Cargo.toml。
+
+------------------------------------------------------------------------
+4. 不包含的内容
+   k-island 不包含上述两个项目的插件目录、.island 发行包、catalog.json
+   商店索引与插件源码；相关版权归各插件作者所有。
+
+本程序是自由软件：你可以依据自由软件基金会发布的 GNU 通用公共许可证
+（第 3 版）的条款重新分发和/或修改它。本程序按"无任何担保"分发，
+详见 LICENSE。
