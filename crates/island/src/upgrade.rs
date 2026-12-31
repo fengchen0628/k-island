@@ -207,7 +207,7 @@ pub fn folder(publishing: bool) -> Result<(PathBuf, [fs::File; 2])> {
 
 pub fn registered(dir: &Path) -> Result<bool> {
     let key = CurrentUserKey::new(
-        r"Software\Microsoft\Windows\CurrentVersion\Uninstall\NodeLane.Island_is1",
+        r"Software\Microsoft\Windows\CurrentVersion\Uninstall\k-island_is1",
     )?;
     Ok(key.string_eq_ignore_case("Inno Setup: App Path", dir.as_os_str())?)
 }

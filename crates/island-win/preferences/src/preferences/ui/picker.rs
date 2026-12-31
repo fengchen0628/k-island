@@ -49,7 +49,7 @@ fn choose(owner: HWND, kind: Pick) -> Result<Vec<PathBuf>> {
         let (name, spec) = match kind {
             Pick::Package => {
                 options |= FOS_ALLOWMULTISELECT;
-                (w!("NodeLane Island 插件包 (*.island)"), w!("*.island"))
+                (w!("k-island 插件包 (*.island)"), w!("*.island"))
             }
             Pick::Application(_) => (w!("应用程序 (*.exe)"), w!("*.exe")),
             Pick::Sound(_) => (w!("提醒音 · 16 位 PCM WAV (*.wav)"), w!("*.wav")),

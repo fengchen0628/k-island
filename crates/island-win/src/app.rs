@@ -192,12 +192,12 @@ impl App {
         let system = Display::on(target)?;
         let display = system.for_island(scale);
         let render_window = Window::new(
-            w!("NodeLane Island"),
+            w!("k-island"),
             WS_EX_LAYERED | WS_EX_TRANSPARENT,
             display.rect,
         )?;
         let input_window = Window::new(
-            w!("NodeLane Island input"),
+            w!("k-island input"),
             WINDOW_EX_STYLE(0),
             display.work,
         )?;

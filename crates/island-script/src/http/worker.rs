@@ -367,7 +367,7 @@ fn easy(mut request: Request) -> Result<Easy2<Response>, curl::Error> {
             .headers
             .remove("user-agent")
             .as_deref()
-            .unwrap_or("NodeLane Island"),
+            .unwrap_or("k-island"),
     )?;
     let mut fields = List::new();
     // libcurl 可能重发失效连接上的请求。仅非幂等操作避开旧连接及默认的 417 重试。

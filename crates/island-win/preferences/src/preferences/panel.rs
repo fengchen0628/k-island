@@ -773,7 +773,7 @@ impl Panel {
                     .h(layout::NAV_ITEM)
                     .mb(space::MD)
                     .child(img(super::environment::app_logo()).size(space::XL))
-                    .child(heading("NodeLane")),
+                    .child(heading("k-island")),
             );
         }
         let count = self.snapshot.store.update_count;
@@ -924,7 +924,7 @@ impl Panel {
         let mut bars = Vec::new();
         if self.snapshot.hidden {
             bars.push(
-                info_bar(c, Severity::Info, "NodeLane Island 已暂停显示").child(self.action(
+                info_bar(c, Severity::Info, "k-island 已暂停显示").child(self.action(
                     "resume",
                     "恢复显示",
                     Command::Resume,

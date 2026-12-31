@@ -547,7 +547,7 @@ impl Demo {
 
     fn policy() -> PluginPolicy {
         let mut p = PluginPolicy {
-            name: Some("NodeLane Island 演示".into()),
+            name: Some("k-island 演示".into()),
             ..Default::default()
         };
         for name in ["music", "timer", "download", "level", "note"] {

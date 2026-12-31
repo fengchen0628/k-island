@@ -4,7 +4,7 @@ use island_script::package;
 use std::{ffi::OsString, path::PathBuf};
 
 pub const HELP: &str = "\
-NodeLane Island 插件发布工具
+k-island 插件发布工具
 
   island-cli login [--portal URL | --source URL]
   island-cli logout [--portal URL | --source URL]
@@ -27,7 +27,7 @@ publish  打包发布并回读确认；现成 .island 原样上传，不接受 -
 unlist   在指定源下架一个版本。
 
 PATH     单个 .lua 文件或含 init.lua 的目录，省略时使用当前目录。
---portal 开发者平台根地址，默认 https://island-dev.nodelane.net。
+--portal 开发者平台根地址，默认 https://github.com/fengchen0628/k-island。
 --source NuGet V3 服务索引 URL（HTTPS，回环地址可用 HTTP）。
 --source-zip 附加审核源码 ZIP，放在插件目录外，不随原包上架。两者合计不超过 64 MiB。
 --key    从文件只读载入 32 字节 Ed25519 原始种子。省略时首次签名自动生成，
@@ -138,7 +138,7 @@ pub fn parse(mut args: impl Iterator<Item = OsString>) -> Result<Command> {
         }
     }
 
-    let portal = || portal.map_or_else(|| Portal::new("https://island-dev.nodelane.net"), Ok);
+    let portal = || portal.map_or_else(|| Portal::new("https://github.com/fengchen0628/k-island"), Ok);
     let missing_source = "请用 --source URL 指定插件源";
     match verb {
         "login" | "logout" if positional.is_empty() => {

@@ -725,7 +725,7 @@ fn store_images() -> anyhow::Result<()> {
         items[1].image = Some(remote("fast"));
         items[2].image = items[1].image.clone();
         items[2].screenshots.push(Default::default());
-        items[2].author = Some("NodeLane 与社区音乐播放器插件开发组".into());
+        items[2].author = Some("k-island 与社区音乐播放器插件开发组".into());
         items[2].description = Some(
             "查看曲目信息，暂停或切换歌曲。展开后可以查看完整歌词、专辑封面和正在播放的队列。"
                 .into(),

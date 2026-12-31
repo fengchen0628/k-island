@@ -193,7 +193,7 @@ impl Window {
                 // 排空商店后不能再开始新的下载；取消或失败时立即恢复。
                 ensure!(
                     !matches!(runtime.updates.snapshot(), AppUpdate::Installing),
-                    "正在更新 NodeLane Island"
+                    "正在更新 k-island"
                 );
                 runtime.store.send(action)?;
             }

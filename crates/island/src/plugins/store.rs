@@ -321,7 +321,7 @@ impl Service {
     pub fn drained(&self) -> Result<Drain> {
         ensure!(
             !self.shared.draining.swap(true, Ordering::AcqRel),
-            "正在更新 NodeLane Island"
+            "正在更新 k-island"
         );
         let (done, ready) = mpsc::channel();
         let drain = Drain {

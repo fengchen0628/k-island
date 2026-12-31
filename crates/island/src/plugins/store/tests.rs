@@ -223,7 +223,7 @@ fn versions_across_sources_use_only_the_chosen_download_count_and_publish_time()
 #[test]
 fn missing_config_and_an_explicit_empty_list_are_distinct() -> Result<()> {
     let defaults = source::configured(None)?;
-    assert_eq!(defaults[0].url, "https://island.nodelane.net/v3/index.json");
+    assert_eq!(defaults[0].url, "https://github.com/fengchen0628/k-island/releases/latest/download/store-index.json");
     assert!(source::configured(Some(&toml::Value::Array(Vec::new())))?.is_empty());
     let config = "plugin_sources=[{name='A', url='https://example.org'}, {name='B', url='https://EXAMPLE.org/v3/index.json'}]".parse::<toml::Table>()?;
     assert!(source::configured(config.get("plugin_sources")).is_err());

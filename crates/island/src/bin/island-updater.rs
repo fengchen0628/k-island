@@ -16,7 +16,7 @@ fn main() -> Result<()> {
         .skip(1)
         .collect::<Vec<_>>()
         .try_into()
-        .map_err(|_| anyhow::anyhow!("请从 NodeLane Island 发起更新"))?;
+        .map_err(|_| anyhow::anyhow!("请从 k-island 发起更新"))?;
     ensure!(matches!(restart.as_str(), "0" | "1"), "无效的重启参数");
     let host = UpdateHost::open(&id)?;
     let exe = host.executable.clone();
@@ -26,7 +26,7 @@ fn main() -> Result<()> {
     let result = apply(app, &id, &digest, host);
     drop(guard);
     result.inspect_err(|error| {
-        island_win::preferences::warning("NodeLane Island · 更新未完成", &format!("{error:#}"));
+        island_win::preferences::warning("k-island · 更新未完成", &format!("{error:#}"));
     })?;
     if restart == "1" {
         Command::new(&exe)
@@ -34,7 +34,7 @@ fn main() -> Result<()> {
             .spawn()
             .inspect_err(|error| {
                 island_win::preferences::warning(
-                    "NodeLane Island · 请手动重启",
+                    "k-island · 请手动重启",
                     &error.to_string(),
                 );
             })?;

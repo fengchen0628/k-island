@@ -16,7 +16,7 @@ use toml::{
     value::{Datetime, Offset},
 };
 
-const INDEX: &str = "https://island.nodelane.net/v3/index.json";
+const INDEX: &str = "https://github.com/fengchen0628/k-island/releases/latest/download/store-index.json";
 pub(super) const SOURCES: &str = "plugin_sources";
 const PAGE: usize = 20;
 

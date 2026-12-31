@@ -198,8 +198,8 @@ fn binary_requests_keep_http_errors_headers_and_ordered_cookies() {
     );
     let binary = b"\0\xfftest".as_slice();
     for (line, body, ua) in [
-        ("GET /?q=1", b"".as_slice(), "NodeLane Island"),
-        ("POST /", binary, "NodeLane Island"),
+        ("GET /?q=1", b"".as_slice(), "k-island"),
+        ("POST /", binary, "k-island"),
         ("PATCH /", binary, "Probe/1"),
         ("PATCH /", binary, "Probe/1"),
     ] {

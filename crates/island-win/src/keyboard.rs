@@ -380,8 +380,8 @@ pub(super) fn foreground_window() -> HWND {
     unsafe { GetForegroundWindow() }
 }
 
-const RECORDING: windows::core::PCWSTR = windows::core::w!("NodeLane.Island.Recording");
-const THROUGH: windows::core::PCWSTR = windows::core::w!("NodeLane.Island.RecordedThrough");
+const RECORDING: windows::core::PCWSTR = windows::core::w!("k-island.Recording");
+const THROUGH: windows::core::PCWSTR = windows::core::w!("k-island.RecordedThrough");
 
 /// 录制中仍持有系统注册，已被 Windows 截走的组合键通过偏好快照回传。
 /// 序号和结束时刻都留在宿主输入窗，切换前台、关闭偏好窗也不丢失录制边界。

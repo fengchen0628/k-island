@@ -23,7 +23,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-const INDEX: &str = "https://island.nodelane.net/updates/latest.json";
+const INDEX: &str = "https://github.com/fengchen0628/k-island/releases/latest/download/updates.json";
 // 插件 ID 不含 NUL，宿主按钮不会与任何诊断目标重名。
 pub(super) const ACTION: &str = "\0island/update/";
 pub(super) const PLUGIN_ACTION: &str = "\0island/plugin-updates";
@@ -103,7 +103,7 @@ fn announcement(setup: &Installer, notes: &str) -> HostCommand {
     .map(|image| View::image(image, None, Some(0.)))
     .unwrap_or_else(|_| View::symbol("Sync"));
     let actions = update_actions(ACTION);
-    let title = View::text("NodeLane Island 更新", Title);
+    let title = View::text("k-island 更新", Title);
     let version = View::text_with(&version, Subtitle, Some(Color::rgb(0x77BDFF)), None);
     let download = View::symbol_with("Download", Some(14.), Some(Color::ACCENT_DEFAULT));
     let expanded = ExpandedViews {
@@ -167,7 +167,7 @@ pub(super) fn launch(pending: &Pending, restart: bool) -> Result<()> {
         return zip::launch(&dir, restart, Some((installer, index)));
     }
     // 退出时安装可能距下载已有数小时，两种入口都必须重新锁定并验证。
-    ensure!(installed, "找不到 NodeLane Island 的安装位置");
+    ensure!(installed, "找不到 k-island 的安装位置");
     let (updates, _locks) = folder(false)?;
     let path = updates.join(Kind::Setup.filename(&installer.version));
     let (_file, _) = verified_file(&path, installer).context("更新文件已改变，请重试")?;

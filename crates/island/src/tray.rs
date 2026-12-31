@@ -53,7 +53,7 @@ fn menu(paused: bool, mode: Mode) -> Vec<NotificationMenuItem> {
     if matches!(mode, Mode::Installed) {
         rows.extend([Separator, item(CONFIG, "编辑 config.toml")]);
     }
-    rows.extend([Separator, item(QUIT, "退出 NodeLane Island")]);
+    rows.extend([Separator, item(QUIT, "退出 k-island")]);
     rows
 }
 
@@ -169,9 +169,9 @@ pub(crate) fn start(
     };
     Ok(NotificationIcon::spawn(
         match mode {
-            Mode::Installed => "NodeLane Island",
+            Mode::Installed => "k-island",
             #[cfg(any(test, debug_assertions, feature = "dev-tools"))]
-            Mode::Demo => "NodeLane Island 演示",
+            Mode::Demo => "k-island 演示",
         },
         move || menu(menu_state.paused(), mode),
         move |event| {
@@ -231,7 +231,7 @@ mod tests {
                     None,
                     Some((CONFIG, "编辑 config.toml", false, false)),
                     None,
-                    Some((QUIT, "退出 NodeLane Island", false, false)),
+                    Some((QUIT, "退出 k-island", false, false)),
                 ]
             );
         }

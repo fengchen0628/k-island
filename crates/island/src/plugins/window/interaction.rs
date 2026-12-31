@@ -258,7 +258,7 @@ impl Window {
                 }
                 let command = preview_alert(&channel.plugin, &channel.channel, response);
                 self.controls.ui.send(Input::Command(command)).map_err(|_| {
-                    PreviewUnavailable::Failed("NodeLane Island 已停止接收试发".into())
+                    PreviewUnavailable::Failed("k-island 已停止接收试发".into())
                 })
             });
             if let Err(error) = sent {

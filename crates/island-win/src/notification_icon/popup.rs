@@ -149,7 +149,7 @@ pub(super) fn show(
         let win = Window(CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
             w!("STATIC"),
-            w!("NodeLane Island"),
+            w!("k-island"),
             WS_POPUP | WS_THICKFRAME | WS_CLIPCHILDREN,
             x,
             y,

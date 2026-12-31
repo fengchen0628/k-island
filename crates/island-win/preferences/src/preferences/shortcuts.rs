@@ -102,7 +102,7 @@ impl Panel {
         let name = match plugin {
             Some(plugin) => plugin.name.as_str(),
             None if row.removed => "失效命令",
-            None => "NodeLane Island",
+            None => "k-island",
         };
         (name, plugin)
     }

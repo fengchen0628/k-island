@@ -438,15 +438,15 @@ fn project_links(c: Colors, notify: impl Fn(&str, &mut Window, &mut App) + 'stat
             IconName::Github,
             c.text,
             "GitHub 开源仓库",
-            "Wy2926/nodelane-island",
-            "https://github.com/Wy2926/nodelane-island",
+            "fengchen0628/k-island",
+            "https://github.com/fengchen0628/k-island",
         ))
         .child(link(
             IconName::Globe,
             c.accent,
-            "官方网站",
-            "island.nodelane.net",
-            "https://island.nodelane.net/",
+            "问题反馈",
+            "github.com/fengchen0628/k-island",
+            "https://github.com/fengchen0628/k-island/issues",
         ))
         .child(
             group(c)
@@ -578,7 +578,7 @@ impl Panel {
                 }
             }
         };
-        let name = row().flex_wrap().child(title("NodeLane Island")).child(
+        let name = row().flex_wrap().child(title("k-island")).child(
             div()
                 .font_weight(typography::EMPHASIS)
                 .child(format!("v{}", env.version))
@@ -1260,13 +1260,13 @@ mod tests {
         press(cx, "enter");
         assert_eq!(
             cx.opened_url().as_deref(),
-            Some("https://github.com/Wy2926/nodelane-island")
+            Some("https://github.com/fengchen0628/k-island")
         );
         press(cx, "tab");
         press(cx, "space");
         assert_eq!(
             cx.opened_url().as_deref(),
-            Some("https://island.nodelane.net/")
+            Some("https://github.com/fengchen0628/k-island/issues")
         );
         assert!(cx.read_from_clipboard().is_none());
         // 依次从关于卡片和窄窗侧栏复制。

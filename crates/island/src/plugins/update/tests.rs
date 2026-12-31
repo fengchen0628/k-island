@@ -8,7 +8,7 @@ const SIGNED: &str = r#"{
     "schema":1, "channel":"stable", "latest":{
         "version":"1.10.2", "published_at":"2026-12-14T01:02:03Z", "notes":"Island\n\"更新\"",
         "targets":{"future":{}, "windows-x64":{
-            "url":"https://island.nodelane.net/releases/1.10.2/Island-1.10.2-windows-x64-setup.exe",
+            "url":"https://github.com/fengchen0628/k-island/issuesreleases/1.10.2/Island-1.10.2-windows-x64-setup.exe",
             "size":3, "sha256":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
             "signature":"c47909877350a49c42c0b032cde622e71c51dc8b0ec51fad9f919c310c06973a8a7dbfb2b12537f0d5d7c07303147213d1d335818c28e20f9395ee740586c00b"
         }, "windows-x64-zip":{

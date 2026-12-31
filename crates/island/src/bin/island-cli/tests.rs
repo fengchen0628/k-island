@@ -64,7 +64,7 @@ fn credentials_are_isolated_even_on_the_same_origin() -> Result<()> {
     let Command::Status(default) = parse(&["status"])? else {
         panic!("expected status")
     };
-    assert_eq!(default.origin(), "https://island-dev.nodelane.net");
+    assert_eq!(default.origin(), "https://github.com/fengchen0628/k-island");
     Ok(())
 }
 

@@ -404,7 +404,7 @@ pub fn is_package_path(path: &Path) -> bool {
 
 /// 转交失败的次实例没有控制台或偏好窗口，直接在启动桌面提示。
 pub fn import_error(message: &str) {
-    warning("NodeLane Island · 无法导入插件包", message);
+    warning("k-island · 无法导入插件包", message);
 }
 
 pub fn warning(title: &str, message: &str) {

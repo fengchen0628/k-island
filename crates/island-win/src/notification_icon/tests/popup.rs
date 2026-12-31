@@ -14,7 +14,7 @@ fn tray_menu_keyboard_dismiss_and_reopen() -> Result<(), Error> {
                     "暂停显示",
                     "重载全部插件",
                     "编辑 config.toml",
-                    "退出 NodeLane Island",
+                    "退出 k-island",
                 ]
                 .into_iter()
                 .enumerate()
@@ -47,7 +47,7 @@ fn tray_menu_keyboard_dismiss_and_reopen() -> Result<(), Error> {
             loop {
                 // SAFETY: 仅观察私有桌面内的弹窗，等待首个原生按钮获得焦点。
                 unsafe {
-                    if let Ok(hwnd) = FindWindowW(w!("Static"), w!("NodeLane Island")) {
+                    if let Ok(hwnd) = FindWindowW(w!("Static"), w!("k-island")) {
                         let mut info = GUITHREADINFO {
                             cbSize: size_of::<GUITHREADINFO>() as _,
                             ..Default::default()

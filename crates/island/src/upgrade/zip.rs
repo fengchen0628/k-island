@@ -201,7 +201,7 @@ pub fn intercept_start() -> Result<bool> {
     }
     drop(guard);
     launch(app, true, None).inspect_err(|error| {
-        island_win::preferences::warning("NodeLane Island · 更新恢复失败", &format!("{error:#}"));
+        island_win::preferences::warning("k-island · 更新恢复失败", &format!("{error:#}"));
     })?;
     Ok(true)
 }

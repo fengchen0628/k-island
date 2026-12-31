@@ -258,9 +258,9 @@ fn run(
 ) -> Result<(), Error> {
     let _apartment = native::init_desktop()?;
     let title = match &source {
-        service::Source::Host(_) => "NodeLane Island 插件与偏好",
+        service::Source::Host(_) => "k-island 插件与偏好",
         #[cfg(test)]
-        service::Source::Fixture(_) => "NodeLane Island · 测试窗口（示例数据，不保存）",
+        service::Source::Fixture(_) => "k-island · 测试窗口（示例数据，不保存）",
     };
     let service = Service::start(source, signals)?;
     let bounds = initial_bounds(

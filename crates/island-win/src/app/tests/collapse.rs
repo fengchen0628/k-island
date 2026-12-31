@@ -1494,7 +1494,7 @@ fn escape_returns_the_same_process_foreground_before_the_next_frame() -> Result<
         vec![],
         |app, _| {
             let previous = Window::new(
-                w!("NodeLane Island 插件与偏好"),
+                w!("k-island 插件与偏好"),
                 WINDOW_EX_STYLE(0),
                 app.display.work,
             )?;
@@ -2450,7 +2450,7 @@ fn fullscreen_settles_hides_both_windows_and_has_no_idle_frame_or_wake() -> Resu
         let visible = |s: &Sample<'_>| {
             // SAFETY: The private desktop contains only this fixture's Island.
             unsafe {
-                let render = FindWindowW(w!("Island.Blob"), w!("NodeLane Island")).unwrap();
+                let render = FindWindowW(w!("Island.Blob"), w!("k-island")).unwrap();
                 (
                     IsWindowVisible(render).as_bool(),
                     IsWindowVisible(s.input).as_bool(),
