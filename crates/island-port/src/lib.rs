@@ -20,7 +20,9 @@ pub mod messenger;
 pub mod model;
 pub mod otp;
 pub mod quota;
+pub mod qweather;
 pub mod resources;
+pub mod weather;
 
 #[cfg(test)]
 pub mod ui_tests;

@@ -27,7 +27,10 @@ jobs:
         run: |
           rustc --version
           cargo --version
-          where.exe cl.exe
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -utf8 -latest -products '*' -requires 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' -property installationPath
+          if (!$vs -or $LASTEXITCODE) { throw '未找到 Visual Studio x64 C++ 工具链。' }
+          Write-Output "VS: $vs"
 
       - name: Fetch dependencies
         shell: powershell
